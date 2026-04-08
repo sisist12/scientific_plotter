@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Equation Plotter</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Include Plotly.js -->
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <!-- Include Math.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/12.0.0/math.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Scientific Equation Plotter</h1>
+            <p>Enter an equation of x (e.g., sin(x) * x, x^2 + 2x, exp(-x)*cos(2*pi*x))</p>
+        </header>
+
+        <main>
+            <div class="controls">
+                <form id="plot-form">
+                    <div class="input-group">
+                        <label for="equation">f(x) = </label>
+                        <input type="text" id="equation" name="equation" value="sin(x)" required placeholder="sin(x)">
+                    </div>
+
+                    <div class="ranges">
+                        <div class="range-group">
+                            <label>X Range:</label>
+                            <input type="number" id="x-min" name="x-min" value="-10" step="any" required>
+                            <span>to</span>
+                            <input type="number" id="x-max" name="x-max" value="10" step="any" required>
+                        </div>
+                        <div class="range-group">
+                            <label>Y Range (Auto if empty):</label>
+                            <input type="number" id="y-min" name="y-min" step="any" placeholder="Auto">
+                            <span>to</span>
+                            <input type="number" id="y-max" name="y-max" step="any" placeholder="Auto">
+                        </div>
+                    </div>
+
+                    <button type="submit">Plot Equation</button>
+                </form>
+                <div id="error-message" class="error hidden"></div>
+            </div>
+
+            <div class="plot-container">
+                <div id="plot"></div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
